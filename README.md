@@ -273,11 +273,15 @@ npm run test:coverage
 
 La API cuenta con documentación basada en la especificación OpenAPI.
 
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20053115.png)
+
 El archivo principal se encuentra en:
 
 ```text
 src/docs/openapi.yaml
 ```
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20053417.png)
+
 
 La documentación interactiva puede consultarse mediante Swagger UI:
 
@@ -285,11 +289,15 @@ La documentación interactiva puede consultarse mediante Swagger UI:
 http://localhost:3000/api-docs
 ```
 
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20053501.png)
+
 Desde Swagger es posible consultar los endpoints, revisar los parámetros, conocer los esquemas de datos y probar las solicitudes HTTP.
 
 ## 11. Despliegue en Railway
 
 El proyecto está preparado para su despliegue en Railway, una plataforma que permite alojar aplicaciones Node.js y bases de datos PostgreSQL.
+
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20060017.png)
 
 ### 11.1 Crear el proyecto
 
@@ -298,6 +306,12 @@ El proyecto está preparado para su despliegue en Railway, una plataforma que pe
 3. Crear un nuevo proyecto.
 4. Conectar el repositorio de GitHub.
 5. Agregar un servicio PostgreSQL.
+
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20060306.png)
+
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20060357.png)
+
+![](https://github.com/JoseFernandoMesaRiascos/ProyectoM2_JoseFernandoMesaRiascos/blob/c18daf3af378b10785d883f2ab8c27c880bf5d7d/Photos/Screenshot%202026-12-17%20060453.png)
 
 ### 11.2 Configurar variables de entorno
 
