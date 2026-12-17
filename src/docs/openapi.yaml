@@ -1,0 +1,264 @@
+
+openapi: 3.0.3
+
+info:
+  title: Proyecto M2 - API REST
+  description: API REST desarrollada con Node.js, Express y PostgreSQL.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Servidor local
+
+tags:
+  - name: Authors
+    description: Gestión de autores
+  - name: Posts
+    description: Gestión de publicaciones
+  - name: Comments
+    description: Gestión de comentarios
+
+paths:
+  /authors:
+    get:
+      tags: [Authors]
+      summary: Obtener todos los autores
+      responses:
+        "200":
+          description: Lista de autores
+
+    post:
+      tags: [Authors]
+      summary: Crear un autor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorInput"
+      responses:
+        "201":
+          description: Autor creado
+        "400":
+          description: Datos inválidos
+
+  /authors/{id}:
+    parameters:
+      - $ref: "#/components/parameters/id"
+
+    get:
+      tags: [Authors]
+      summary: Obtener un autor por ID
+      responses:
+        "200":
+          description: Autor encontrado
+        "404":
+          description: Autor no encontrado
+
+    put:
+      tags: [Authors]
+      summary: Actualizar un autor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorInput"
+      responses:
+        "200":
+          description: Autor actualizado
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Autor no encontrado
+
+    delete:
+      tags: [Authors]
+      summary: Eliminar un autor
+      responses:
+        "200":
+          description: Autor eliminado
+        "404":
+          description: Autor no encontrado
+
+  /posts:
+    get:
+      tags: [Posts]
+      summary: Obtener todas las publicaciones
+      responses:
+        "200":
+          description: Lista de publicaciones
+
+    post:
+      tags: [Posts]
+      summary: Crear una publicación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "201":
+          description: Publicación creada
+        "400":
+          description: Datos inválidos
+
+  /posts/{id}:
+    parameters:
+      - $ref: "#/components/parameters/id"
+
+    get:
+      tags: [Posts]
+      summary: Obtener una publicación
+      responses:
+        "200":
+          description: Publicación encontrada
+        "404":
+          description: Publicación no encontrada
+
+    put:
+      tags: [Posts]
+      summary: Actualizar una publicación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "200":
+          description: Publicación actualizada
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Publicación no encontrada
+
+    delete:
+      tags: [Posts]
+      summary: Eliminar una publicación
+      responses:
+        "200":
+          description: Publicación eliminada
+        "404":
+          description: Publicación no encontrada
+
+  /posts/author/{authorId}:
+    get:
+      tags: [Posts]
+      summary: Obtener publicaciones de un autor
+      parameters:
+        - name: authorId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Publicaciones del autor
+        "404":
+          description: No se encontraron publicaciones
+
+  /comments:
+    get:
+      tags: [Comments]
+      summary: Obtener todos los comentarios
+      responses:
+        "200":
+          description: Lista de comentarios
+
+    post:
+      tags: [Comments]
+      summary: Crear un comentario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "201":
+          description: Comentario creado
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Publicación no encontrada
+
+  /comments/post/{postId}:
+    get:
+      tags: [Comments]
+      summary: Obtener comentarios de una publicación
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Comentarios encontrados
+
+components:
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+
+  schemas:
+    AuthorInput:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          example: Juan Pérez
+        email:
+          type: string
+          format: email
+          example: juan@example.com
+        bio:
+          type: string
+          example: Desarrollador backend
+
+    PostInput:
+      type: object
+      required:
+        - title
+        - content
+        - author_id
+      properties:
+        title:
+          type: string
+          example: Aprendiendo Node.js
+        content:
+          type: string
+          example: Mi primera publicación
+        author_id:
+          type: integer
+          example: 1
+        published:
+          type: boolean
+          example: true
+
+    CommentInput:
+      type: object
+      required:
+        - post_id
+        - author_id
+        - content
+      properties:
+        post_id:
+          type: integer
+          example: 1
+        author_id:
+          type: integer
+          example: 1
+        content:
+          type: string
+          example: Excelente publicación
